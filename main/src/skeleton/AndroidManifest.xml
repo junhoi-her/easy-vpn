@@ -1,12 +1,45 @@
 <!--
   ~ Copyright (c) 2012-2019 Arne Schwabe
   ~ Distributed under the GNU GPL v2 with additional terms. For full terms see the file doc/LICENSE.txt
+  ~
+  ~ 간편 VPN: 이 변형(skeleton)이 우리 앱이다. 엔진(src/main)의 선언 위에 화면과 이름·아이콘만 얹는다.
   -->
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <application tools:ignore="AllowBackup,GoogleAppIndexingWarning">
+    <!-- 엔진이 선언하지만 이 앱에는 필요 없는 권한을 뺀다.
+         분할 터널링의 앱 목록은 아래 queries(런처에 보이는 앱)만으로 읽는다. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:icon="@mipmap/gv_launcher"
+        android:roundIcon="@mipmap/gv_launcher"
+        android:label="@string/gv_app_name"
+        android:allowBackup="false"
+        tools:replace="android:icon,android:roundIcon,android:label,android:allowBackup"
+        tools:ignore="GoogleAppIndexingWarning">
+
+        <!-- 엔진의 알림이 "<패키지>.activities.MainActivity" 를 연다 — 이름을 바꾸지 않는다. -->
+        <activity
+            android:name="dev.ganpyeon.vpn.activities.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.Material.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <activity
                 android:exported="true"
             android:name=".activities.NotImplemented"

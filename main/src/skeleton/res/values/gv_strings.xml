@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 간편 VPN 고유 문자열. 엔진 문자열(@string/app 등)은 건드리지 않는다. 한국어 이름은 values-ko. -->
+<resources>
+    <string name="gv_app_name">Easy VPN</string>
+    <color name="gv_icon_bg">#0F1722</color>
+</resources>

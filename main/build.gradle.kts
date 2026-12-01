@@ -1,3 +1,5 @@
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.TaskProvider
@@ -9,6 +11,8 @@ import org.gradle.api.tasks.TaskProvider
 
 plugins {
     alias(libs.plugins.android.application)
+    // 간편 VPN: 화면을 Compose 로 만든다
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 fun obtainTestBuildType(): String {
@@ -24,6 +28,7 @@ android {
     buildFeatures {
         aidl = true
         buildConfig = true
+        compose = true
     }
     namespace = "de.blinkt.openvpn"
     compileSdk = 37
@@ -38,9 +43,13 @@ android {
         //targetSdkPreview = "UpsideDownCake"
         versionCode = 225
         versionName = "0.7.69"
+        // 간편 VPN: 에뮬레이터(x86_64)와 실기기(arm64)만 빌드한다
+        ndk { abiFilters += listOf("x86_64", "arm64-v8a") }
         externalNativeBuild {
             cmake {
                 //arguments+= "-DCMAKE_VERBOSE_MAKEFILE=1"
+                // 간편 VPN: OpenVPN 2 만 쓴다 — OpenVPN 3(SWIG 필요)는 빌드하지 않는다
+                arguments += "-DGANPYEON_OVPN2_ONLY=ON"
             }
         }
     }
@@ -118,8 +127,14 @@ android {
             dimension = "implementation"
         }
 
+        // 간편 VPN: 이 변형이 곧 우리 앱이다(화면은 src/skeleton, 엔진은 src/main).
         create("skeleton") {
             dimension = "implementation"
+            applicationId = "dev.ganpyeon.vpn"
+            versionCode = 1
+            versionName = "0.1.0"
+            // 간편 VPN: 앱 정보 창에 보이는 빌드 날짜
+            buildConfigField("String", "BUILD_DATE", "\"" + LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy. M. d.")) + "\"")
         }
 
         create("ovpn23") {
@@ -258,7 +273,7 @@ fun registerGenSwigTask(variantName: String, variantDirName: String): TaskProvid
 }
 
 androidComponents {
-    onVariants(selector().all()) { variant ->
+    onVariants(selector().withFlavor("ovpnimpl" to "ovpn23")) { variant ->   // 간편 VPN: OpenVPN3(SWIG)은 ovpn23 변형에만 필요하다
         val execTask = registerGenSwigTask(variant.name, variant.name.replace("-", "/"))
         variant.sources.java?.addGeneratedSourceDirectory(execTask, GenerateSwigTask::outputDir)
     }
@@ -286,6 +301,15 @@ dependencies {
     uiImplementation(libs.kotlin)
     uiImplementation(libs.mpandroidchart)
     uiImplementation(libs.square.okhttp)
+
+    // 간편 VPN 화면(Compose). 엔진의 ui 변형과는 무관하다.
+    add("skeletonImplementation", platform("androidx.compose:compose-bom:2025.01.00"))
+    add("skeletonImplementation", "androidx.compose.ui:ui")
+    add("skeletonImplementation", "androidx.compose.foundation:foundation")
+    add("skeletonImplementation", "androidx.compose.material3:material3")
+    add("skeletonImplementation", "androidx.compose.material:material-icons-core")
+    add("skeletonImplementation", "androidx.activity:activity-compose:1.9.3")
+    add("skeletonImplementation", "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.junit)

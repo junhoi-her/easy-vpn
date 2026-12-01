@@ -9,6 +9,8 @@ import org.gradle.kotlin.dsl.withType
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false
+    // 간편 VPN: Compose 컴파일러 플러그인(Kotlin 과 같은 버전)
+    id("org.jetbrains.kotlin.plugin.compose") version libs.versions.kotlin.get() apply false
 }
 
 // https://github.com/ben-manes/gradle-versions-plugin

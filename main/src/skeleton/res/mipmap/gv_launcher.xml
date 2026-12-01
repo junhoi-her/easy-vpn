@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 7 이하(적응형 아이콘 이전)용 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/gv_icon_bg" />
+    <item android:drawable="@drawable/gv_icon_fg" />
+</layer-list>

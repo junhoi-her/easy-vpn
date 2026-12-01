@@ -41,7 +41,7 @@ endif()
 
     # Super hacky way to determine flavour
 #-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/Users/arne/software/icsopenvpn/main/build/intermediates/cmake/normal/debug/obj/arm64-v8a
-if (NOT ${CMAKE_LIBRARY_OUTPUT_DIRECTORY} MATCHES "build/intermediates/cmake/.*skeleton.*/")
+if (NOT GANPYEON_OVPN2_ONLY)  # 간편 VPN: 경로 추측 대신 Gradle 이 넘기는 옵션으로 판단한다
     FIND_PACKAGE(SWIG 3.0 REQUIRED)
 
     add_custom_command(OUTPUT "ovpncli_wrap.cxx"
@@ -118,7 +118,7 @@ target_link_libraries(ovpnutil log)
 add_library(osslutil SHARED ovpnutil/osslutil.cpp)
 target_link_libraries(osslutil log crypto ssl)
 
-if (NOT ${CMAKE_LIBRARY_OUTPUT_DIRECTORY} MATCHES "build/intermediates/cmake/.*skeleton.*/")
+if (TRUE)  # 간편 VPN: NativeUtils 가 항상 libosslspeedtest 를 읽으므로 변형과 상관없이 빌드한다
     add_library(osslspeedtest SHARED ovpnutil/sslspeed.c)
     target_link_libraries(osslspeedtest log crypto ssl)
 else ()
