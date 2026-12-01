@@ -144,7 +144,7 @@ android {
 
         create("ovpn2") {
             dimension = "ovpnimpl"
-            versionNameSuffix = "-o2"
+            // 간편 VPN: 버전 이름에 "-o2" 를 붙이지 않는다(스토어에 그대로 보인다)
             buildConfigField("boolean", "openvpn3", "false")
         }
     }
