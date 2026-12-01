@@ -9,7 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-          target: [UiOvpn23, SkeletonOvpn2, UiOvpn2]
+          # Easy VPN: only the skeleton flavor (our app) is built. The upstream ui flavors are not maintained in this fork.
+          target: [SkeletonOvpn2]
     name: "Release ${{ matrix.target }}"
     runs-on: ubuntu-latest
     steps:
@@ -37,4 +38,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: build-${{matrix.target}}-release-apk
-          path: main/build/outputs/apk/**/*universal*.apk
+          path: main/build/outputs/apk/**/*.apk
