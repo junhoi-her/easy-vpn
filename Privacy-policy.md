@@ -31,6 +31,7 @@
 - **VPN Gate 서버 목록** (www.vpngate.net) : 서버 목록을 받을 때 접속합니다. 이때 VPN Gate 쪽에 이용자의 IP 주소가 보입니다.
 - **이용자가 연결한 VPN 서버** : VPN 을 켜면 기기의 인터넷 통신이 이 서버를 거쳐 나갑니다.
 - **DNS 서버** (Cloudflare 1.1.1.1, Quad9 9.9.9.9) : VPN 이 켜져 있는 동안 사이트 주소를 찾는 데 씁니다. 이 요청은 VPN 서버를 거쳐 나가므로 DNS 서버에는 이용자의 IP 주소 대신 VPN 서버의 주소가 보입니다.
+- **IP 주소 확인** (www.cloudflare.com) : 메인 화면에 지금 보이는 IP 주소를 표시하려고, 앱을 열 때와 VPN 을 켜고 끌 때 Cloudflare 에 주소를 묻습니다. 요청에 다른 정보는 싣지 않으며, Cloudflare 쪽에는 그때의 IP 주소(VPN 이 꺼져 있으면 이용자의 주소, 켜져 있으면 VPN 서버의 주소)가 보입니다. 받은 주소는 화면에만 쓰고 저장하지 않습니다.
 
 4. VPN Gate 가 보관하는 기록
 ----------------------------
@@ -99,6 +100,7 @@ The app connects to these three places only. None of them is run by the develope
 - **The VPN Gate server list** (www.vpngate.net): contacted to download the server list. VPN Gate sees your IP address when this happens.
 - **The VPN server you connect to**: while the VPN is on, your device's internet traffic goes through this server.
 - **DNS servers** (Cloudflare 1.1.1.1, Quad9 9.9.9.9): used to look up site addresses while the VPN is on. These requests go through the VPN server, so the DNS servers see the VPN server's address instead of yours.
+- **IP address check** (www.cloudflare.com): to show your current IP address on the main screen, the app asks Cloudflare for it when the app opens and when the VPN turns on or off. The request carries no other information. Cloudflare sees the IP address in use at that moment (yours when the VPN is off, the VPN server's when it is on). The address is only shown on screen and is not stored.
 
 4. Logs kept by VPN Gate
 ------------------------

@@ -88,6 +88,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
@@ -98,6 +99,9 @@ import androidx.compose.ui.unit.sp
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import de.blinkt.openvpn.BuildConfig
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.easy.vpn.data.IpCheck
+import dev.easy.vpn.data.IpInfo
 import dev.easy.vpn.data.Lang.t
 import dev.easy.vpn.data.Prefs
 import dev.easy.vpn.data.Server
@@ -151,6 +155,20 @@ private fun App(resumed: Int) {
     val repo = remember { ServerRepository(context) }
     val scope = rememberCoroutineScope()
     val vpn by VpnController.state.collectAsState()
+    val ipInfo by IpCheck.info.collectAsState()
+    // 지금 보이는 IP 주소 — 연결 상태가 바뀔 때와 화면으로 돌아올 때 다시 확인한다
+    var resumes by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(Unit) {
+        resumes++
+        onPauseOrDispose { }
+    }
+    LaunchedEffect(vpn.phase, resumes) {
+        when (vpn.phase) {
+            Phase.CONNECTED -> IpCheck.refresh(viaVpn = true)
+            Phase.CONNECTING -> IpCheck.clearVpn()
+            Phase.DISCONNECTED, Phase.FAILED -> IpCheck.refresh(viaVpn = false)
+        }
+    }
 
     var screen by remember { mutableStateOf(Screen.HOME) }
     var servers by remember { mutableStateOf<List<Server>>(emptyList()) }
@@ -224,7 +242,7 @@ private fun App(resumed: Int) {
     ) {
         when (screen) {
             Screen.HOME -> HomeScreen(
-                vpn = vpn, loading = loading, listError = listError, hasServers = servers.isNotEmpty(),
+                vpn = vpn, ip = ipInfo, loading = loading, listError = listError, hasServers = servers.isNotEmpty(),
                 selected = servers.firstOrNull { it.ip == selectedIp },
                 onToggle = { if (vpn.phase == Phase.CONNECTED || vpn.phase == Phase.CONNECTING) VpnController.disconnect() else requestConnect() },
                 onServers = { screen = Screen.SERVERS },
@@ -260,7 +278,7 @@ private fun App(resumed: Int) {
 
 @Composable
 private fun HomeScreen(
-    vpn: VpnState, loading: Boolean, listError: String?, hasServers: Boolean, selected: Server?,
+    vpn: VpnState, ip: IpInfo, loading: Boolean, listError: String?, hasServers: Boolean, selected: Server?,
     onToggle: () -> Unit, onServers: () -> Unit, onSettings: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
@@ -282,10 +300,14 @@ private fun HomeScreen(
                         Phase.CONNECTED -> t("보호 중")
                         Phase.CONNECTING -> t("연결하는 중…")
                         Phase.FAILED -> t("연결 안 됨")
-                        Phase.DISCONNECTED -> t("보호되지 않음")
+                        // 연결하지 않았을 때는 지금 보이는 내 IP 주소를 크게 보여 준다
+                        Phase.DISCONNECTED -> ip.real?.text ?: if (ip.failed) t("확인하지 못했습니다") else t("확인 중…")
                     },
                     color = if (connected) Mint else if (connecting) Amber else Ink,
-                    fontSize = 26.sp, fontWeight = FontWeight.Bold,
+                    // IPv6 주소는 길어서 작게 쓴다
+                    fontSize = if (vpn.phase == Phase.DISCONNECTED && (ip.real?.ip?.length ?: 0) > 20) 16.sp else 26.sp,
+                    fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 16.dp),
                 )
                 Text(
                     when (vpn.phase) {
@@ -295,10 +317,23 @@ private fun HomeScreen(
                             else if (vpn.attempts > 1) t("%s 서버 시도 %d/%d").format(vpn.server?.countryName ?: "", vpn.attempt, vpn.attempts)
                             else t("%s 서버에 연결합니다").format(vpn.server?.countryName ?: "")
                         Phase.FAILED -> vpn.message.split("|").let { p -> if (p.size == 2) "${t(p[0])} (${t(p[1])})" else t(vpn.message) }
-                        Phase.DISCONNECTED -> t("내 IP 주소가 그대로 보입니다")
+                        Phase.DISCONNECTED -> t("내 IP 주소")
                     },
                     color = if (vpn.phase == Phase.FAILED) Amber else Muted, fontSize = 14.sp,
                 )
+                // 연결된 동안 : 원래 내 주소와 VPN 으로 바뀐 주소를 나란히
+                if (connected) {
+                    val changed = ip.vpn?.text ?: if (ip.failed) t("확인하지 못했습니다") else t("확인 중…")
+                    Column(
+                        Modifier.padding(top = 6.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        ip.real?.let { Text("${t("내 IP 주소")}  ${it.text}", color = Muted, fontSize = 13.sp) }
+                        Text("${t("VPN IP 주소")}  $changed", color = Ink, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    }
+                } else if (vpn.phase == Phase.FAILED && ip.real != null) {
+                    Text("${t("내 IP 주소")}  ${ip.real.text}", color = Muted, fontSize = 13.sp)
+                }
             }
 
             val ring = if (connected) Mint else if (connecting) Amber else Color(0xFF3A4757)
