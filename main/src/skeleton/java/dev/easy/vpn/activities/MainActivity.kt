@@ -3,7 +3,7 @@
  * 엔진의 알림이 "<패키지>.activities.MainActivity" 를 열기 때문에 클래스 이름·위치를 바꾸지 않는다.
  * Distributed under the GNU GPL v2 (ics-openvpn 과 같은 라이선스). doc/LICENSE.txt 참고.
  */
-package dev.ganpyeon.vpn.activities
+package dev.easy.vpn.activities
 
 import android.Manifest
 import android.app.Activity
@@ -98,13 +98,13 @@ import androidx.compose.ui.unit.sp
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import de.blinkt.openvpn.BuildConfig
-import dev.ganpyeon.vpn.data.Lang.t
-import dev.ganpyeon.vpn.data.Prefs
-import dev.ganpyeon.vpn.data.Server
-import dev.ganpyeon.vpn.data.ServerRepository
-import dev.ganpyeon.vpn.vpn.Phase
-import dev.ganpyeon.vpn.vpn.VpnController
-import dev.ganpyeon.vpn.vpn.VpnState
+import dev.easy.vpn.data.Lang.t
+import dev.easy.vpn.data.Prefs
+import dev.easy.vpn.data.Server
+import dev.easy.vpn.data.ServerRepository
+import dev.easy.vpn.vpn.Phase
+import dev.easy.vpn.vpn.VpnController
+import dev.easy.vpn.vpn.VpnState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -623,7 +623,7 @@ private fun SettingsScreen(prefs: Prefs, resumed: Int, onSplit: () -> Unit, onBa
                         Modifier.size(88.dp).clip(RoundedCornerShape(22.dp)).background(Ground).border(1.dp, Line, RoundedCornerShape(22.dp)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Image(painterResource(R.drawable.gv_icon_fg), contentDescription = null, modifier = Modifier.requiredSize(132.dp))
+                        Image(painterResource(R.drawable.ev_icon_fg), contentDescription = null, modifier = Modifier.requiredSize(132.dp))
                     }
                     Spacer(Modifier.height(14.dp))
                     Text(t("간편 VPN"), color = Ink, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)

@@ -49,7 +49,7 @@ android {
             cmake {
                 //arguments+= "-DCMAKE_VERBOSE_MAKEFILE=1"
                 // 간편 VPN: OpenVPN 2 만 쓴다 — OpenVPN 3(SWIG 필요)는 빌드하지 않는다
-                arguments += "-DGANPYEON_OVPN2_ONLY=ON"
+                arguments += "-DEASYVPN_OVPN2_ONLY=ON"
             }
         }
     }
@@ -130,7 +130,7 @@ android {
         // 간편 VPN: 이 변형이 곧 우리 앱이다(화면은 src/skeleton, 엔진은 src/main).
         create("skeleton") {
             dimension = "implementation"
-            applicationId = "dev.ganpyeon.vpn"
+            applicationId = "dev.easy.vpn"
             versionCode = 1
             versionName = "0.1.0"
             // 간편 VPN: 앱 정보 창에 보이는 빌드 날짜

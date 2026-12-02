@@ -2,7 +2,7 @@
  * 간편 VPN — 연결 제어. 실제 터널은 ics-openvpn(OpenVPNService)이 만든다.
  * Distributed under the GNU GPL v2 (ics-openvpn 과 같은 라이선스). doc/LICENSE.txt 참고.
  */
-package dev.ganpyeon.vpn.vpn
+package dev.easy.vpn.vpn
 
 import android.content.ComponentName
 import android.content.Context
@@ -18,7 +18,7 @@ import de.blinkt.openvpn.core.OpenVPNService
 import de.blinkt.openvpn.core.ProfileManager
 import de.blinkt.openvpn.core.VPNLaunchHelper
 import de.blinkt.openvpn.core.VpnStatus
-import dev.ganpyeon.vpn.data.Server
+import dev.easy.vpn.data.Server
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

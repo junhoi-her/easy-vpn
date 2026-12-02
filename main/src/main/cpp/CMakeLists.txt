@@ -41,7 +41,7 @@ endif()
 
     # Super hacky way to determine flavour
 #-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/Users/arne/software/icsopenvpn/main/build/intermediates/cmake/normal/debug/obj/arm64-v8a
-if (NOT GANPYEON_OVPN2_ONLY)  # 간편 VPN: 경로 추측 대신 Gradle 이 넘기는 옵션으로 판단한다
+if (NOT EASYVPN_OVPN2_ONLY)  # 간편 VPN: 경로 추측 대신 Gradle 이 넘기는 옵션으로 판단한다
     FIND_PACKAGE(SWIG 3.0 REQUIRED)
 
     add_custom_command(OUTPUT "ovpncli_wrap.cxx"

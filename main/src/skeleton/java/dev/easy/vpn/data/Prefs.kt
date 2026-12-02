@@ -2,12 +2,12 @@
  * 간편 VPN — 앱 설정 보관.
  * Distributed under the GNU GPL v2 (ics-openvpn 과 같은 라이선스). doc/LICENSE.txt 참고.
  */
-package dev.ganpyeon.vpn.data
+package dev.easy.vpn.data
 
 import android.content.Context
 
 class Prefs(context: Context) {
-    private val sp = context.getSharedPreferences("ganpyeon", Context.MODE_PRIVATE)
+    private val sp = context.getSharedPreferences("easyvpn", Context.MODE_PRIVATE)
 
     /** 고른 서버의 IP. 비어 있으면 자동 선택. */
     var selectedIp: String

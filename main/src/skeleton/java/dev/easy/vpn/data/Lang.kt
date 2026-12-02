@@ -4,7 +4,7 @@
  * 표에 없는 문구는 원문 그대로 나온다 — 문구를 추가하면 여기에도 추가한다.
  * Distributed under the GNU GPL v2 (ics-openvpn 과 같은 라이선스). doc/LICENSE.txt 참고.
  */
-package dev.ganpyeon.vpn.data
+package dev.easy.vpn.data
 
 import java.util.Locale
 

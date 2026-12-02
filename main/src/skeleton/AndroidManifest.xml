@@ -23,16 +23,16 @@
     </queries>
 
     <application
-        android:icon="@mipmap/gv_launcher"
-        android:roundIcon="@mipmap/gv_launcher"
-        android:label="@string/gv_app_name"
+        android:icon="@mipmap/ev_launcher"
+        android:roundIcon="@mipmap/ev_launcher"
+        android:label="@string/ev_app_name"
         android:allowBackup="false"
         tools:replace="android:icon,android:roundIcon,android:label,android:allowBackup"
         tools:ignore="GoogleAppIndexingWarning">
 
         <!-- 엔진의 알림이 "<패키지>.activities.MainActivity" 를 연다 — 이름을 바꾸지 않는다. -->
         <activity
-            android:name="dev.ganpyeon.vpn.activities.MainActivity"
+            android:name="dev.easy.vpn.activities.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:theme="@android:style/Theme.Material.NoActionBar">

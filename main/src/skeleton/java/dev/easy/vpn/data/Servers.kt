@@ -2,7 +2,7 @@
  * 간편 VPN — VPN Gate 공개 서버 목록.
  * Distributed under the GNU GPL v2 (ics-openvpn 과 같은 라이선스). doc/LICENSE.txt 참고.
  */
-package dev.ganpyeon.vpn.data
+package dev.easy.vpn.data
 
 import android.content.Context
 import android.util.Base64
@@ -95,7 +95,7 @@ class ServerRepository(context: Context) {
         val conn = URL(LIST_URL).openConnection() as HttpURLConnection
         conn.connectTimeout = 15_000
         conn.readTimeout = 30_000
-        conn.setRequestProperty("User-Agent", "GanpyeonVPN/0.1")
+        conn.setRequestProperty("User-Agent", "EasyVPN/0.1")
         try {
             if (conn.responseCode != 200) error("HTTP ${conn.responseCode}")
             return conn.inputStream.bufferedReader().use { it.readText() }
