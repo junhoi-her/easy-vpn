@@ -1,7 +1,7 @@
 간편 VPN (Easy VPN) 개인정보처리방침
 =====================================
 
-시행일 : 2026년 12월 1일 (초안)
+시행일: 2026년 12월 1일 (초안)
 
 간편 VPN(이하 "앱")은 VPN Gate 공개 서버에 연결해 주는 Android 앱입니다.
 앱을 만든 사람(이하 "개발자")은 서버를 운영하지 않으며, 이용자의 정보를 수집하지 않습니다.
@@ -18,39 +18,39 @@
 ----------------------------
 아래 정보는 이용자의 기기 안에만 저장되고 밖으로 보내지 않습니다. 앱을 지우면 함께 지워집니다.
 
-- 앱 설정 : 고른 서버, 정렬 방식, 앱을 열면 바로 연결할지 여부, VPN 을 거치지 않게 한 앱 목록
-- VPN Gate 에서 받은 서버 목록 (30분 동안 보관)
+- 앱 설정: 고른 서버, 정렬 방식, 앱을 열면 바로 연결할지 여부, VPN을 거치지 않게 한 앱 목록
+- VPN Gate에서 받은 서버 목록 (30분 동안 보관)
 - 연결 과정 기록 (문제 확인용, 기기 밖으로 나가지 않음)
 
 분할 터널링 화면은 기기에 설치된 앱의 이름을 읽어 목록으로 보여 줍니다. 이 목록은 화면에 표시하는 데만 쓰고 저장하거나 보내지 않습니다.
 
 3. 앱이 접속하는 곳
 -------------------
-앱은 아래 세 곳에만 접속합니다. 모두 개발자가 운영하지 않습니다.
+앱은 아래 네 곳에만 접속합니다. 모두 개발자가 운영하지 않습니다.
 
-- **VPN Gate 서버 목록** (www.vpngate.net) : 서버 목록을 받을 때 접속합니다. 이때 VPN Gate 쪽에 이용자의 IP 주소가 보입니다.
-- **이용자가 연결한 VPN 서버** : VPN 을 켜면 기기의 인터넷 통신이 이 서버를 거쳐 나갑니다.
-- **DNS 서버** (Cloudflare 1.1.1.1, Quad9 9.9.9.9) : VPN 이 켜져 있는 동안 사이트 주소를 찾는 데 씁니다. 이 요청은 VPN 서버를 거쳐 나가므로 DNS 서버에는 이용자의 IP 주소 대신 VPN 서버의 주소가 보입니다.
-- **IP 주소 확인** (www.cloudflare.com) : 메인 화면에 지금 보이는 IP 주소를 표시하려고, 앱을 열 때와 VPN 을 켜고 끌 때 Cloudflare 에 주소를 묻습니다. 요청에 다른 정보는 싣지 않으며, Cloudflare 쪽에는 그때의 IP 주소(VPN 이 꺼져 있으면 이용자의 주소, 켜져 있으면 VPN 서버의 주소)가 보입니다. 받은 주소는 화면에만 쓰고 저장하지 않습니다.
+- **VPN Gate 서버 목록** (www.vpngate.net): 서버 목록을 받을 때 접속합니다. 이때 VPN Gate 쪽에 이용자의 IP 주소가 보입니다.
+- **이용자가 연결한 VPN 서버**: VPN을 켜면 기기의 인터넷 통신이 이 서버를 거쳐 나갑니다.
+- **DNS 서버** (Cloudflare 1.1.1.1, Quad9 9.9.9.9): VPN이 켜져 있는 동안 사이트 주소를 찾는 데 씁니다. 이 요청은 VPN 서버를 거쳐 나가므로 DNS 서버에는 이용자의 IP 주소 대신 VPN 서버의 주소가 보입니다.
+- **IP 주소 확인** (www.cloudflare.com): 메인 화면에 지금 보이는 IP 주소를 표시하려고, 앱을 열 때와 VPN을 켜고 끌 때 Cloudflare에 주소를 묻습니다. 요청에 다른 정보는 싣지 않으며, Cloudflare 쪽에는 그때의 IP 주소(VPN이 꺼져 있으면 이용자의 주소, 켜져 있으면 VPN 서버의 주소)가 보입니다. 받은 주소는 화면에만 쓰고 저장하지 않습니다.
 
-4. VPN Gate 가 보관하는 기록
+4. VPN Gate가 보관하는 기록
 ----------------------------
-VPN 서버는 VPN Gate 프로젝트와 자원봉사자들이 운영합니다. VPN Gate 가 밝힌 내용은 다음과 같습니다.
+VPN 서버는 VPN Gate 프로젝트와 자원봉사자들이 운영합니다. VPN Gate가 밝힌 내용은 다음과 같습니다.
 
-- VPN Gate 는 접속 기록(접속 시각, 이용자의 IP 주소, 접속한 사이트 주소 등)을 3개월 넘게 보관합니다.
+- VPN Gate는 접속 기록(접속 시각, 이용자의 IP 주소, 접속한 사이트 주소 등)을 3개월 넘게 보관합니다.
 - 서버를 운영하는 자원봉사자도 통신 기록을 2주 넘게 보관합니다.
 - 경찰이나 법원 등이 요청하면 이 기록을 넘겨줍니다.
 
 이 기록은 개발자가 볼 수 없고 지울 수도 없습니다. 자세한 내용은 VPN Gate 사이트(https://www.vpngate.net)에서 확인할 수 있습니다.
-VPN 을 켜도 익명이 되는 것은 아닙니다.
+VPN을 켜도 익명이 되는 것은 아닙니다.
 
 5. 앱이 쓰는 권한
 -----------------
-- 인터넷, 네트워크 상태 확인 : 서버 목록을 받고 VPN 에 연결하는 데 씁니다.
-- VPN 연결 : 연결할 때 Android 가 허용 여부를 묻습니다.
-- 알림 : 연결 상태를 알림으로 보여 줍니다. 허용하지 않아도 앱은 동작합니다.
-- 기기 시작 시 실행 : Android 설정에서 "연결 유지 VPN"을 켠 경우 기기를 켤 때 다시 연결하는 데 씁니다.
-- 포그라운드 서비스 : 앱 화면을 닫아도 VPN 연결을 유지하는 데 씁니다.
+- 인터넷, 네트워크 상태 확인: 서버 목록을 받고, VPN에 연결하고, 지금 IP 주소를 확인하는 데 씁니다.
+- VPN 연결: 연결할 때 Android가 허용 여부를 묻습니다.
+- 알림: 연결 상태를 알림으로 보여 줍니다. 허용하지 않아도 앱은 동작합니다.
+- 기기 시작 시 실행: Android 설정에서 "연결 유지 VPN"을 켠 경우 기기를 켤 때 다시 연결하는 데 씁니다.
+- 포그라운드 서비스: 앱 화면을 닫아도 VPN 연결을 유지하는 데 씁니다.
 
 위치, 연락처, 사진, 저장소, 마이크, 카메라 권한은 쓰지 않습니다.
 
@@ -95,7 +95,7 @@ The split tunneling screen reads the names of the apps installed on your device 
 
 3. Where the app connects
 -------------------------
-The app connects to these three places only. None of them is run by the developer.
+The app connects to these four places only. None of them is run by the developer.
 
 - **The VPN Gate server list** (www.vpngate.net): contacted to download the server list. VPN Gate sees your IP address when this happens.
 - **The VPN server you connect to**: while the VPN is on, your device's internet traffic goes through this server.
@@ -115,7 +115,7 @@ Turning the VPN on does not make you anonymous.
 
 5. Permissions used by the app
 ------------------------------
-- Internet and network state: to download the server list and connect to the VPN.
+- Internet and network state: to download the server list, connect to the VPN and check the current IP address.
 - VPN connection: Android asks for your permission when you connect.
 - Notifications: to show the connection status. The app works without it.
 - Run at startup: used to reconnect when the device starts, if you turned on "Always-on VPN" in Android settings.
